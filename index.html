@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Interactive Web Page — Form & Widgets</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1>Interactive Web Page</h1>
+    <p class="subtitle">Form validation, interactive widgets, and UI features created from scratch</p>
+    <div class="controls">
+      <button id="themeToggle">Toggle Theme</button>
+      <button id="helpToggle">Show Help</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="hero">
+      <h2>Welcome</h2>
+      <p>Use the form below to submit a sample inquiry. All validation is handled by JavaScript (no HTML5-only validation).</p>
+    </section>
+
+    <section id="form-section">
+      <h3>Contact Form</h3>
+      <form id="contactForm" novalidate>
+        <div class="form-row">
+          <label for="name">Full name</label>
+          <input type="text" id="name" name="name" placeholder="Jane Doe">
+          <small class="error" id="error-name"></small>
+        </div>
+
+        <div class="form-row">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com">
+          <small class="error" id="error-email"></small>
+        </div>
+
+        <div class="form-row">
+          <label for="age">Age</label>
+          <input type="number" id="age" name="age" min="0" placeholder="e.g. 25">
+          <small class="error" id="error-age"></small>
+        </div>
+
+        <div class="form-row">
+          <label for="topic">Topic</label>
+          <select id="topic" name="topic">
+            <option value="">-- choose a topic --</option>
+            <option value="general">General question</option>
+            <option value="report">Bug report</option>
+            <option value="feature">Feature request</option>
+          </select>
+          <small class="error" id="error-topic"></small>
+        </div>
+
+        <div class="form-row">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="5" placeholder="Write your message..."></textarea>
+          <div class="meta">
+            <span id="charCount">0</span> characters
+          </div>
+          <small class="error" id="error-message"></small>
+        </div>
+
+        <div class="form-row checkbox-row">
+          <label>
+            <input type="checkbox" id="agree" name="agree"> I agree to the <a href="#">terms</a>
+          </label>
+          <small class="error" id="error-agree"></small>
+        </div>
+
+        <div class="form-row">
+          <button type="submit" id="submitBtn">Submit</button>
+          <button type="button" id="clearBtn">Clear</button>
+        </div>
+
+        <div id="formResult" class="form-result" aria-live="polite"></div>
+      </form>
+    </section>
+
+    <section id="interactive-features">
+      <h3>Interactive Features</h3>
+      <div class="feature">
+        <h4>FAQ (collapse/expand)</h4>
+        <div class="faq">
+          <button class="faq-question">What is this page?</button>
+          <div class="faq-answer">A demo page showing two custom interactive features and form validation.</div>
+
+          <button class="faq-question">How does validation work?</button>
+          <div class="faq-answer">Validation runs in JavaScript when you try to submit and shows inline error messages.</div>
+        </div>
+      </div>
+
+      <div class="feature">
+        <h4>Live Preview (generated card)</h4>
+        <div class="preview-controls">
+          <input id="previewName" placeholder="Name for preview">
+          <input id="previewTopic" placeholder="Topic for preview">
+          <button id="generatePreview">Generate</button>
+        </div>
+        <div id="previewArea" class="preview-area"></div>
+      </div>
+
+    </section>
+
+    <section id="gallery">
+      <h3>Mini Gallery</h3>
+      <p>Click a thumbnail to view larger.</p>
+      <div class="thumbnails">
+        <img src="https://via.placeholder.com/100?text=1" data-large="https://via.placeholder.com/600?text=1" class="thumb" alt="thumb1">
+        <img src="https://via.placeholder.com/100?text=2" data-large="https://via.placeholder.com/600?text=2" class="thumb" alt="thumb2">
+        <img src="https://via.placeholder.com/100?text=3" data-large="https://via.placeholder.com/600?text=3" class="thumb" alt="thumb3">
+      </div>
+      <div id="lightbox" class="lightbox hidden">
+        <button id="closeLightbox">Close</button>
+        <img id="lightboxImg" src="" alt="large view">
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Made for assignment — interactive elements & custom validation</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
